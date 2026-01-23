@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container" style="padding: 40px 0;">
+    <div class="card">
+        <div class="card-header">
+            <i class="fas fa-tachometer-alt"></i>
+            <h2>Dashboard - Welcome, {{ username }}</h2>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number">{{ suspicious_logins|length }}</div>
+                <div class="stat-label">Suspicious Login Attempts</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">{{ detection_history|length }}</div>
+                <div class="stat-label">URLs Analyzed</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">System Status</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-header">
+            <i class="fas fa-user-shield"></i>
+            <h2>Recent Suspicious Login Attempts</h2>
+        </div>
+        
+        {% if suspicious_logins %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>IP Address</th>
+                    <th>User Agent</th>
+                    <th>Timestamp</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for attempt in suspicious_logins %}
+                <tr>
+                    <td>{{ attempt[0] }}</td>
+                    <td>{{ attempt[1] }}</td>
+                    <td>{{ attempt[2][:50] }}...</td>
+                    <td>{{ attempt[3] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>No suspicious login attempts detected recently.</p>
+        {% endif %}
+    </div>
+    
+    <div class="card">
+        <div class="card-header">
+            <i class="fas fa-history"></i>
+            <h2>Phishing Detection History</h2>
+        </div>
+        
+        {% if detection_history %}
+        <table>
+            <thead>
+                <tr>
+                    <th>URL</th>
+                    <th>Result</th>
+                    <th>Confidence</th>
+                    <th>Timestamp</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for detection in detection_history %}
+                <tr>
+                    <td>{{ detection[0][:50] }}{% if detection[0]|length > 50 %}...{% endif %}</td>
+                    <td>
+                        {% if detection[1] == 'Safe' %}
+                            <span class="result-safe">{{ detection[1] }}</span>
+                        {% else %}
+                            <span class="result-suspicious">{{ detection[1] }}</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ "%.2f"|format(detection[2] * 100) }}%</td>
+                    <td>{{ detection[3] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>No URL detection history available. <a href="/IDS">Check a URL now</a></p>
+        {% endif %}
+    </div>
+    
+    <div class="card">
+        <div class="card-header">
+            <i class="fas fa-rocket"></i>
+            <h2>Quick Actions</h2>
+        </div>
+        <div style="display: flex; gap: 15px;">
+            <a href="/IDS" class="btn"><i class="fas fa-search"></i> Check URL</a>
+            <a href="/comparison" class="btn btn-secondary"><i class="fas fa-chart-bar"></i> View Comparison</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

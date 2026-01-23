@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container" style="padding: 40px 0;">
+    <div class="card">
+        <div class="card-header">
+            <i class="fas fa-search"></i>
+            <h2>URL Phishing Detection</h2>
+        </div>
+        
+        {% if blocked %}
+            <div class="alert alert-warning">
+                <i class="fas fa-exclamation-triangle"></i>
+                <strong>Service Temporarily Unavailable:</strong> {{ message }}
+            </div>
+            <p>Please try again later or contact system administrator if the issue persists.</p>
+        {% else %}
+            <p>Enter a URL below to analyze it for potential phishing indicators. Our system will check 30+ security features and provide a comprehensive safety score.</p>
+            
+            <form method="POST" action="/IDS">
+                <div class="form-group">
+                    <label class="form-label">Website URL</label>
+                    <input type="url" class="form-control" name="Link" placeholder="https://example.com" required>
+                </div>
+                <button type="submit" class="btn"><i class="fas fa-search"></i> Analyze URL</button>
+            </form>
+        {% endif %}
+        
+        {% if xx != -1 and not blocked %}
+            <div class="card" style="margin-top: 30px;">
+                <div class="card-header">
+                    <i class="fas fa-chart-pie"></i>
+                    <h2>Analysis Results</h2>
+                </div>
+                
+                <h3>URL: <span style="color: var(--primary);">{{ url }}</span></h3>
+                
+                <div class="progress-bar">
+                    <div class="progress-fill {% if xx < 0.5 %}suspicious{% endif %}" style="width: {{ xx * 100 }}%;"></div>
+                </div>
+                
+                <p><strong>Safety Score: {{ "%.2f"|format(xx * 100) }}%</strong></p>
+                
+                {% if xx >= 0.5 %}
+                    <div class="alert alert-success">
+                        <i class="fas fa-check-circle"></i> 
+                        <strong>Safe to Use:</strong> This URL appears to be legitimate and safe for browsing.
+                    </div>
+                    
+                    {% if safe_to_visit %}
+                    <form method="POST" action="/redirect-to-url" style="margin-top: 20px;">
+                        <input type="hidden" name="url" value="{{ url }}">
+                        <button type="submit" class="btn btn-secondary">
+                            <i class="fas fa-external-link-alt"></i> Visit This Website
+                        </button>
+                    </form>
+                    {% endif %}
+                {% else %}
+                    <div class="alert alert-danger">
+                        <i class="fas fa-exclamation-triangle"></i> 
+                        <strong>Security Warning:</strong> This URL appears to be suspicious and potentially dangerous!
+                    </div>
+                    <p>We strongly recommend not visiting this website as it may be a phishing attempt designed to steal your personal information.</p>
+                {% endif %}
+                
+                <div class="feature-details">
+                    <h3><i class="fas fa-list-alt"></i> Detailed Feature Analysis</h3>
+                    <p>The following security features were analyzed to determine the safety of this URL:</p>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px; margin-top: 20px;">
+                        {% for feature in feature_details %}
+                        <div class="feature-item" style="background: {% if feature.safe %}#d4edda{% else %}#f8d7da{% endif %}; 
+                                                         padding: 12px; border-radius: 8px; border-left: 4px solid {% if feature.safe %}var(--secondary){% else %}var(--danger){% endif %};">
+                            <div class="feature-name" style="font-weight: 600; margin-bottom: 5px;">{{ feature.name }}</div>
+                            <div class="feature-value {% if feature.safe %}safe{% else %}suspicious{% endif %}" style="font-size: 14px;">
+                                Status: <strong>{{ feature.value }}</strong>
+                                <i class="fas {% if feature.safe %}fa-check-circle{% else %}fa-exclamation-circle{% endif %}" 
+                                   style="margin-left: 8px;"></i>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+
+    {% if not blocked %}
+    <div class="card">
+        <div class="card-header">
+            <i class="fas fa-info-circle"></i>
+            <h2>How Our Detection Works</h2>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-link"></i>
+                </div>
+                <h3>URL Structure Analysis</h3>
+                <p>Examines URL length, special characters, domain age, and suspicious patterns that indicate phishing attempts.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-globe"></i>
+                </div>
+                <h3>Domain Intelligence</h3>
+                <p>Checks domain registration details, SSL certificates, and hosting information for legitimacy indicators.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-code"></i>
+                </div>
+                <h3>Content Inspection</h3>
+                <p>Analyzes page content, forms, scripts, and redirect patterns for malicious behavior and social engineering tactics.</p>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

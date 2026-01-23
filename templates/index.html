@@ -1,0 +1,191 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero">
+    <div class="container hero-content">
+        <h1>Advanced Phishing URL Detection</h1>
+        <p>Protect yourself from malicious websites with our AI-powered detection system and intelligent biotrapping technology.</p>
+        <a href="#login" class="btn">Get Started</a>
+    </div>
+</div>
+
+<div class="features" id="features">
+    <div class="container">
+        <div class="section-title">
+            <h2>Enterprise-Grade Security Features</h2>
+            <p>Our multi-layered approach provides comprehensive protection against evolving phishing threats</p>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h3>AI-Powered Detection</h3>
+                <p>Advanced machine learning algorithms analyze URLs using 30+ features with 99.2% accuracy.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-bug"></i>
+                </div>
+                <h3>Smart Biotrapping</h3>
+                <p>Deceptive environments capture attacker details while maintaining seamless user experience.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-database"></i>
+                </div>
+                <h3>Threat Intelligence</h3>
+                <p>Real-time analysis combined with comprehensive database of known attack patterns.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <h3>Real-time Protection</h3>
+                <p>Instant analysis and blocking of suspicious URLs before they can cause harm.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-chart-bar"></i>
+                </div>
+                <h3>Analytics Dashboard</h3>
+                <p>Comprehensive insights into threat landscape and security posture.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <h3>User Behavior Analysis</h3>
+                <p>Monitor and analyze login patterns to detect and prevent unauthorized access.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container" id="login">
+    <div class="login-container card">
+        <div class="tabs">
+            <div class="tab active" onclick="openTab(event, 'login-tab')">Login</div>
+            <div class="tab" onclick="openTab(event, 'register-tab')">Register</div>
+        </div>
+        
+        <div id="login-tab" class="tab-content active">
+            <h2>Secure Login</h2>
+            {% if msg %}
+                <div class="alert alert-danger">{{ msg }}</div>
+            {% endif %}
+            <form method="POST" action="/userlog">
+                <div class="form-group">
+                    <label class="form-label">Username</label>
+                    <input type="text" class="form-control" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-control" name="password" required>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">
+                    <i class="fas fa-lock"></i> Secure Login
+                </button>
+            </form>
+        </div>
+        
+        <div id="register-tab" class="tab-content">
+            <h2>Create Secure Account</h2>
+            {% if msg %}
+                <div class="alert alert-success">{{ msg }}</div>
+            {% endif %}
+            <form method="POST" action="/userreg">
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-control" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-control" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Mobile Number</label>
+                    <input type="text" class="form-control" name="phone" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-control" name="password" required>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">
+                    <i class="fas fa-user-plus"></i> Create Account
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="features" id="about" style="background: #f8f9fa;">
+    <div class="container">
+        <div class="section-title">
+            <h2>Technology Stack & Architecture</h2>
+            <p>Built with cutting-edge technologies for maximum security and performance</p>
+        </div>
+        
+        <div class="tech-stack">
+            <div class="tech-item">Flask Framework</div>
+            <div class="tech-item">SQLite Database</div>
+            <div class="tech-item">Scikit-learn ML</div>
+            <div class="tech-item">Gradient Boosting</div>
+            <div class="tech-item">Feature Engineering</div>
+            <div class="tech-item">HTML5/CSS3/JS</div>
+            <div class="tech-item">Responsive Design</div>
+            <div class="tech-item">RESTful APIs</div>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number">30+</div>
+                <div class="stat-label">URL Features Analyzed</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">99.2%</div>
+                <div class="stat-label">Detection Accuracy</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">&lt;1 Second</div>
+                <div class="stat-label">Analysis Time</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">Active Monitoring</div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-cogs"></i>
+                <h2>How Our System Protects You</h2>
+            </div>
+            <div class="feature-grid">
+                <div>
+                    <h3>Multi-Layer Detection</h3>
+                    <p>Our system employs multiple detection layers including URL analysis, content inspection, and behavioral monitoring to identify even the most sophisticated phishing attempts.</p>
+                </div>
+                <div>
+                    <h3>Intelligent Biotrapping</h3>
+                    <p>When unauthorized access is detected, our system creates deceptive environments that capture attacker information while protecting legitimate users and their data.</p>
+                </div>
+                <div>
+                    <h3>Real-time Analytics</h3>
+                    <p>Comprehensive dashboard provides real-time insights into threat landscape, detection statistics, and security posture with detailed logging of all activities.</p>
+                </div>
+                <div>
+                    <h3>Continuous Learning</h3>
+                    <p>Our machine learning models continuously improve through feedback loops, adapting to new phishing techniques and emerging threats in the cybersecurity landscape.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

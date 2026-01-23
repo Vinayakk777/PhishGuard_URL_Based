@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container" style="padding: 40px 0;">
+    <div class="card">
+        <div class="card-header">
+            <i class="fas fa-radar"></i>
+            <h2>Threat Intelligence Dashboard</h2>
+        </div>
+        
+        <p>Comprehensive view of phishing threats detected by our system and global threat landscape.</p>
+        
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number">{{ threat_stats[0][1] if threat_stats else 0 }}</div>
+                <div class="stat-label">Safe URLs Detected</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">{{ threat_stats[1][1] if threat_stats|length > 1 else 0 }}</div>
+                <div class="stat-label">Suspicious URLs Blocked</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">{{ (threat_stats[1][1]/(threat_stats[0][1] + threat_stats[1][1])*100)|round(1) if threat_stats|length > 1 else 0 }}%</div>
+                <div class="stat-label">Threat Detection Rate</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <i class="fas fa-exclamation-triangle"></i>
+            <h2>Top Threat Sources</h2>
+        </div>
+        
+        {% if top_threats %}
+        <table>
+            <thead>
+                <tr>
+                    <th>URL</th>
+                    <th>Detection Attempts</th>
+                    <th>Threat Level</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for threat in top_threats %}
+                <tr>
+                    <td>{{ threat[0][:60] }}{% if threat[0]|length > 60 %}...{% endif %}</td>
+                    <td>{{ threat[1] }}</td>
+                    <td>
+                        {% if threat[1] > 5 %}
+                            <span class="result-suspicious">High</span>
+                        {% elif threat[1] > 2 %}
+                            <span style="color: #ff9800; font-weight: 600;">Medium</span>
+                        {% else %}
+                            <span class="result-safe">Low</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>No significant threats detected recently.</p>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <i class="fas fa-globe-americas"></i>
+            <h2>Global Phishing Trends</h2>
+        </div>
+        
+        <div class="feature-grid">
+            <div class="metric-card">
+                <div class="metric-value">74%</div>
+                <div class="metric-label">of organizations experienced phishing attacks</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">36%</div>
+                <div class="metric-label">of data breaches involve phishing</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">1.5M</div>
+                <div class="metric-label">new phishing sites created each month</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">65%</div>
+                <div class="metric-label">of attacks target credential theft</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <i class="fas fa-shield-virus"></i>
+            <h2>Attack Prevention Timeline</h2>
+        </div>
+        
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>URL Submission</h3>
+                    <p>User submits URL for analysis through our secure interface</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>Feature Extraction</h3>
+                    <p>System analyzes 30+ features including URL structure, domain age, and content patterns</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>ML Classification</h3>
+                    <p>Gradient Boosting model processes features and calculates threat probability</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>Threat Assessment</h3>
+                    <p>System determines if URL is safe, suspicious, or malicious</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>Action & Protection</h3>
+                    <p>Blocks suspicious URLs while allowing safe navigation with user consent</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero">
+    <div class="container hero-content">
+        <h1>Advanced Phishing URL Detection</h1>
+        <p>Protect yourself from malicious websites with our AI-powered detection system and intelligent biotrapping technology.</p>
+        <a href="#login" class="btn">Get Started</a>
+    </div>
+</div>
+
+<div class="features" id="features">
+    <div class="container">
+        <div class="section-title">
+            <h2>Key Features</h2>
+            <p>Our system combines machine learning with security techniques to provide comprehensive protection</p>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-search"></i>
+                </div>
+                <h3>URL Analysis</h3>
+                <p>Advanced machine learning algorithms analyze URLs for phishing indicators in real-time.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-bug"></i>
+                </div>
+                <h3>Biotrapping</h3>
+                <p>Deceptive login pages capture attacker details while protecting legitimate users.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>Threat Intelligence</h3>
+                <p>Comprehensive database of known phishing sites and behavioral patterns.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3>Analytics Dashboard</h3>
+                <p>Monitor suspicious activities and detection history with detailed insights.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container" id="login">
+    <div class="login-container card">
+        <div class="tabs">
+            <div class="tab active" onclick="openTab(event, 'login-tab')">Login</div>
+            <div class="tab" onclick="openTab(event, 'register-tab')">Register</div>
+        </div>
+        
+        <div id="login-tab" class="tab-content active">
+            <h2>Login to Your Account</h2>
+            {% if msg %}
+                <div class="alert alert-danger">{{ msg }}</div>
+            {% endif %}
+            <form method="POST" action="/userlog">
+                <div class="form-group">
+                    <label class="form-label">Username</label>
+                    <input type="text" class="form-control" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-control" name="password" required>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Login</button>
+            </form>
+        </div>
+        
+        <div id="register-tab" class="tab-content">
+            <h2>Create New Account</h2>
+            {% if msg %}
+                <div class="alert alert-success">{{ msg }}</div>
+            {% endif %}
+            <form method="POST" action="/userreg">
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-control" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-control" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Mobile Number</label>
+                    <input type="text" class="form-control" name="phone" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-control" name="password" required>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Register</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="features" id="about" style="background: #f8f9fa;">
+    <div class="container">
+        <div class="section-title">
+            <h2>How It Works</h2>
+            <p>Our system uses multiple layers of protection to secure your online activities</p>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number">30+</div>
+                <div class="stat-label">URL Features Analyzed</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">99.2%</div>
+                <div class="stat-label">Detection Accuracy</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">Active Monitoring</div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-cogs"></i>
+                <h2>Technology Overview</h2>
+            </div>
+            <p>Our phishing detection system employs a Gradient Boosting Classifier trained on thousands of legitimate and phishing URLs. The model analyzes 30 different features including URL structure, domain characteristics, and page content indicators.</p>
+            <p>The biotrapping functionality creates deceptive environments for attackers while maintaining a seamless experience for legitimate users. All suspicious login attempts are logged with detailed information including IP addresses and user agents.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

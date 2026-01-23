@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container" style="padding: 40px 0;">
+    <!-- Warning Banner (only visible to admin in real system) -->
+    <div class="alert alert-warning" style="background: #fff3cd; border-left: 4px solid #ffc107;">
+        <i class="fas fa-exclamation-triangle"></i>
+        <strong>System Notice:</strong> This is a secure monitoring environment. All activities are being logged for security purposes.
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <i class="fas fa-tachometer-alt"></i>
+            <h2>Dashboard - Welcome, {{ username }}</h2>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number">{{ user_files|length }}</div>
+                <div class="stat-label">Your Files</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">15</div>
+                <div class="stat-label">Security Alerts</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">98%</div>
+                <div class="stat-label">System Status</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-header">
+            <i class="fas fa-folder"></i>
+            <h2>Your Documents</h2>
+        </div>
+        
+        <div style="margin-bottom: 20px;">
+            <form id="uploadForm" class="upload-form">
+                <div class="form-group">
+                    <label class="form-label">Upload New File</label>
+                    <input type="file" class="form-control" id="fileInput" name="file" required>
+                </div>
+                <button type="submit" class="btn">
+                    <i class="fas fa-upload"></i> Upload File
+                </button>
+            </form>
+        </div>
+        
+        {% if user_files %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Filename</th>
+                    <th>Size</th>
+                    <th>Upload Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for file in user_files %}
+                <tr>
+                    <td>
+                        <i class="fas fa-file-pdf" style="color: #e74c3c; margin-right: 8px;"></i>
+                        {{ file[1] }}
+                    </td>
+                    <td>{{ "%.1f"|format(file[2] / 1024 / 1024) }} MB</td>
+                    <td>{{ file[3] }}</td>
+                    <td>
+                        <button class="btn btn-secondary download-btn" data-file-id="{{ file[0] }}" style="padding: 5px 10px; font-size: 12px;">
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>No files found. Upload your first document to get started.</p>
+        {% endif %}
+    </div>
+    
+    <div class="card">
+        <div class="card-header">
+            <i class="fas fa-shield-alt"></i>
+            <h2>Security Overview</h2>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h3>Firewall Active</h3>
+                <p>Network protection is enabled and monitoring all incoming connections</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h3>Encryption Enabled</h3>
+                <p>All data transfers are secured with military-grade encryption</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <h3>Security Scan</h3>
+                <p>Last scan: 2 hours ago. 15 potential threats neutralized</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <i class="fas fa-rocket"></i>
+            <h2>Quick Actions</h2>
+        </div>
+        <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+            <a href="/IDS" class="btn"><i class="fas fa-search"></i> Check URL</a>
+            <a href="/comparison" class="btn btn-secondary"><i class="fas fa-chart-bar"></i> View Comparison</a>
+            <a href="/threat-intel" class="btn"><i class="fas fa-radar"></i> Threat Intelligence</a>
+            <a href="/biotrapped_logout" class="btn" style="background: #6c757d;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // File upload handling
+    document.getElementById('uploadForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const formData = new FormData();
+        const fileInput = document.getElementById('fileInput');
+        
+        if (fileInput.files.length === 0) {
+            alert('Please select a file to upload.');
+            return;
+        }
+        
+        formData.append('file', fileInput.files[0]);
+        
+        fetch('/biotrapped_upload', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.error) {
+                alert('Upload failed: ' + data.error);
+            } else {
+                alert('File upload initiated. Please wait for confirmation.');
+                // In a real biotrapped environment, we wouldn't actually refresh
+                setTimeout(() => {
+                    alert('Upload completed successfully! File has been secured.');
+                }, 2000);
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Upload failed due to network error. Please try again.');
+        });
+    });
+    
+    // File download handling
+    document.querySelectorAll('.download-btn').forEach(button => {
+        button.addEventListener('click', function() {
+            const fileId = this.getAttribute('data-file-id');
+            
+            fetch(`/biotrapped_download/${fileId}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.error) {
+                        alert('Download failed: ' + data.error);
+                    } else {
+                        alert('Download initiated. Your file will be available shortly.');
+                        // Simulate download process
+                        setTimeout(() => {
+                            alert('Download complete! File saved to your secure downloads folder.');
+                        }, 3000);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Download failed due to network error. Please try again.');
+                });
+        });
+    });
+});
+</script>
+{% endblock %}
