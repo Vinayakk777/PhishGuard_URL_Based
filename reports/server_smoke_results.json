@@ -1,0 +1,27 @@
+{
+  "started": true,
+  "routes": {
+    "/": {
+      "status": 200,
+      "bytes": 20096,
+      "has_brand": true
+    },
+    "/comparison": {
+      "status": 200,
+      "bytes": 18327
+    },
+    "/IDS": {
+      "status": 200,
+      "bytes": 14314
+    },
+    "/api/stats": {
+      "status": 401,
+      "bytes": 30
+    },
+    "/debug/users": {
+      "status": 200,
+      "bytes": 590
+    }
+  },
+  "server_log_tail": " * Serving Flask app 'app'\n * Debug mode: on\nWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.\n * Running on http://127.0.0.1:5000\nPress CTRL+C to quit\n127.0.0.1 - - [13/Dec/2026 19:37:55] \"GET / HTTP/1.1\" 200 -\n127.0.0.1 - - [13/Dec/2026 19:37:55] \"GET /comparison HTTP/1.1\" 200 -\n127.0.0.1 - - [13/Dec/2026 19:37:55] \"GET /IDS HTTP/1.1\" 200 -\n127.0.0.1 - - [13/Dec/2026 19:37:55] \"GET /api/stats HTTP/1.1\" 401 -\n127.0.0.1 - - [13/Dec/2026 19:37:55] \"GET /debug/users HTTP/1.1\" 200 -\n"
+}

@@ -1,0 +1,164 @@
+{
+  "GET /": {
+    "status": 200,
+    "has_brand": true
+  },
+  "GET /comparison": {
+    "status": 200,
+    "has_99_2": true
+  },
+  "GET /home (anon)": {
+    "status": 302,
+    "location": "/"
+  },
+  "GET /IDS (anon)": {
+    "status": 200,
+    "has_form": true
+  },
+  "GET /threat-intel (anon)": {
+    "status": 302,
+    "location": "/"
+  },
+  "GET /api/stats (anon)": {
+    "status": 401
+  },
+  "GET /debug/users (anon)": {
+    "status": 200,
+    "json_rows": 6,
+    "shape": "list of [name, password_hash]"
+  },
+  "POST /userreg (new)": {
+    "status": 200,
+    "registered": true
+  },
+  "POST /userreg (duplicate)": {
+    "status": 200,
+    "duplicate_msg": true
+  },
+  "POST /userlog (wrong password)": {
+    "status": 302,
+    "location": "/biotrapped_dashboard"
+  },
+  "session_after_wrong_password": {
+    "biotrapped": true,
+    "biotrapped_user": "route-test"
+  },
+  "GET /biotrapped_dashboard": {
+    "status": 200,
+    "fake_file": true
+  },
+  "POST /IDS (biotrapped)": {
+    "status": 200,
+    "blocked_msg": true
+  },
+  "GET /biotrapped_logout": {
+    "status": 302,
+    "location": "/"
+  },
+  "POST /userlog (correct)": {
+    "status": 302,
+    "location": "/home"
+  },
+  "session_after_login": {
+    "name": "route-test",
+    "user_id": 7
+  },
+  "GET /home (auth)": {
+    "status": 200,
+    "username_shown": true
+  },
+  "GET /IDS (auth)": {
+    "status": 200
+  },
+  "POST /IDS (safe row)": {
+    "status": 200,
+    "safe_banner": true,
+    "visit_button": true,
+    "green_feature_cards": 5,
+    "red_feature_cards": 25
+  },
+  "POST /IDS (phishing row)": {
+    "status": 200,
+    "warning_banner": true,
+    "visit_button": false
+  },
+  "GET /home after detections": {
+    "status": 200,
+    "has_phish_url": true
+  },
+  "GET /threat-intel (auth)": {
+    "status": 200
+  },
+  "GET /api/stats (auth)": {
+    "status": 200,
+    "json": {
+      "safe_urls": 25,
+      "suspicious_attempts": 10,
+      "total_detections": 35,
+      "total_users": 7
+    }
+  },
+  "POST /redirect-to-url": {
+    "status": 302,
+    "location": "https://example.com/"
+  },
+  "POST /upload_file": {
+    "status": 200,
+    "json": {
+      "message": "File uploaded successfully",
+      "success": true
+    }
+  },
+  "GET /download_file/1": {
+    "status": 200,
+    "json": {
+      "message": "File download initiated",
+      "success": true
+    }
+  },
+  "db": {
+    "users": 7,
+    "seed_admin_exists": 0,
+    "detections_for_test_user": [
+      [
+        "https://legit.example/",
+        "Safe",
+        0.9995
+      ],
+      [
+        "https://phish.example/",
+        "Suspicious",
+        0.0169
+      ]
+    ],
+    "failed_attempt_plaintext": [
+      [
+        "route-test",
+        "WRONG-password",
+        0,
+        1
+      ],
+      [
+        "route-test",
+        "******",
+        1,
+        0
+      ]
+    ],
+    "successful_attempt_masked": [
+      [
+        "route-test",
+        "******",
+        1
+      ]
+    ]
+  },
+  "GET /logout": {
+    "status": 302,
+    "location": "/"
+  },
+  "GET /home (after logout)": {
+    "status": 302,
+    "location": "/"
+  }
+}

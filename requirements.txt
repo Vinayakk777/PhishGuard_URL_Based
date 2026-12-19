@@ -1,0 +1,19 @@
+# PhishGuard URL-based detector — runtime dependencies
+# Tested on Python 3.11.9 (Windows) with the versions below.
+# scikit-learn is pinned because model/model.pkl was serialised with
+# scikit-learn 1.0.1; app.py contains a compatibility shim for the
+# `_loss` attribute rename introduced in scikit-learn 1.1.
+
+Flask==3.1.3
+Werkzeug==3.1.9
+numpy==1.26.4
+pandas==2.0.2
+scikit-learn==1.2.2
+beautifulsoup4==4.12.2
+requests==2.31.0
+googlesearch-python==1.3.0
+python-whois==0.9.6
+python-dateutil==2.9.0.post0
+
+# Notebook-only extras (not required to run the web app):
+#   jupyter, matplotlib, seaborn, xgboost==2.1.4, catboost

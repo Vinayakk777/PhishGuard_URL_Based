@@ -3,6 +3,9 @@ import sqlite3
 import numpy as np
 import pandas as pd
 from sklearn import metrics 
+from sklearn.ensemble import GradientBoostingClassifier
+from sklearn.ensemble._gb_losses import BinomialDeviance, MultinomialDeviance, LOSS_FUNCTIONS
+import inspect
 import warnings
 import pickle
 import os
@@ -18,6 +21,22 @@ warnings.filterwarnings('ignore')
 file = open("model/model.pkl","rb")
 gbc = pickle.load(file)
 file.close()
+
+# The pickle was created with scikit-learn 1.0.1. In scikit-learn >= 1.1 the
+# internal loss object was renamed from `loss_` to `_loss`, so a model pickled
+# with an older version has no `_loss` and `predict()` raises
+# AttributeError: 'GradientBoostingClassifier' object has no attribute '_loss'.
+# Rebuild it from the stored `loss` / `classes_` parameters when missing.
+if isinstance(gbc, GradientBoostingClassifier) and not hasattr(gbc, "_loss"):
+    if gbc.loss in ("deviance", "log_loss"):
+        loss_class = (MultinomialDeviance if len(gbc.classes_) > 2
+                      else BinomialDeviance)
+    else:
+        loss_class = LOSS_FUNCTIONS[gbc.loss]
+    if len(inspect.signature(loss_class.__init__).parameters) > 1:
+        gbc._loss = loss_class(gbc.n_classes_)
+    else:
+        gbc._loss = loss_class()
 
 app = Flask(__name__)
 app.secret_key = 'your_secret_key_here'
